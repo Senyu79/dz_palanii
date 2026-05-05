@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Reflex Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <div id="loginScreen" class="panel">
+        <h1>REFLEX ARENA</h1>
+        <p class="login-subtitle">Тренировка скорости реакции</p>
+        <div class="login-form">
+            <input type="text" id="usernameInput" placeholder="ВВЕДИТЕ ИМЯ" maxlength="15">
+            <button id="loginBtn">ВОЙТИ</button>
+        </div>
+    </div>
+
+    <div id="menuScreen" class="panel hidden">
+    <h2 id="playerNameDisplay"></h2>
+    <div class="menu-buttons-top">
+        <button id="startGameBtn">ЗАПУСТИТЬ ИГРУ</button>
+        <button id="showLeadersBtn">ТАБЛИЦА ЛИДЕРОВ</button>
+    </div>
+    <div class="menu-buttons-bottom">
+        <button id="logoutBtn">ВЫХОД</button>
+    </div>
+</div>
+
+    <div id="gameScreen" class="panel hidden">
+        <div class="stats">
+            <span>HP: <span id="hpValue" class="hp-bar">100</span></span>
+            <span>SCORE: <span id="scoreValue" class="score-bar">0</span></span>
+            <span>TIME: <span id="reactionValue">0</span> ms</span>
+        </div>
+        <canvas id="gameCanvas" width="800" height="450"></canvas>
+        <button id="endGameBtn">ЗАВЕРШИТЬ</button>
+    </div>
+
+    <div id="resultScreen" class="panel hidden">
+        <h2>РЕЗУЛЬТАТЫ</h2>
+        <p>ОЧКИ: <span id="finalScore">0</span></p>
+        <p>СРЕДНЯЯ РЕАКЦИЯ: <span id="finalReaction">0</span> мс</p>
+        <p>ТОЧНОСТЬ: <span id="finalAccuracy">0</span>%</p>
+        <button id="backToMenuFromResult">МЕНЮ</button>
+        <button id="saveResultBtn">СОХРАНИТЬ РЕЗУЛЬТАТ</button>
+    </div>
+
+    <div id="leaderboardScreen" class="panel hidden">
+        <h2>ТАБЛИЦА ЛИДЕРОВ</h2>
+        <table>
+            <thead>
+                <tr><th>ИМЯ</th><th>ОЧКИ</th><th>РЕАКЦИЯ</th></tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+        </table>
+        <button id="backToMenuFromLeaders">НАЗАД</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
