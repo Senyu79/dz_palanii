@@ -3,62 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Reflex Arena</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Предупреждение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* Чтобы текст нельзя было выделить случайно */
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(145deg, #0a0f1a 0%, #000000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Courier New', 'Monaco', monospace;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Агрессивный «глитч»-эффект на фоне (опционально) */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 0, 0, 0.03) 0px,
+                rgba(255, 0, 0, 0.03) 2px,
+                transparent 2px,
+                transparent 6px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .message-container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 95vw;
+            animation: brutalZoom 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 2;
+        }
+
+        .main-message {
+            font-size: clamp(1.8rem, 10vw, 4.2rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            color: #ff3366;
+            text-shadow: 0 0 5px #ff0000, 0 0 15px #aa1122, 4px 4px 0px #2a0a0a;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.5em 1.2em;
+            border-radius: 40px;
+            border: 2px solid #ff3366;
+            box-shadow: 0 0 30px rgba(255, 51, 102, 0.5);
+            white-space: normal;
+            word-break: break-word;
+            line-height: 1.3;
+        }
+
+        /* Дополнительная пульсация для агрессии */
+        @keyframes brutalZoom {
+            0% {
+                transform: scale(0.2) rotate(-5deg);
+                opacity: 0;
+                filter: blur(10px);
+            }
+            40% {
+                transform: scale(1.05) rotate(1deg);
+            }
+            100% {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        /* Эффект "дрожания" при наведении на текст (необязательно) */
+        .main-message:hover {
+            animation: shake 0.3s ease-in-out 0s 2;
+            cursor: default;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            25% { transform: translate(-2px, -1px) rotate(1deg); }
+            50% { transform: translate(2px, 0px) rotate(-1deg); }
+            75% { transform: translate(-1px, 2px) rotate(0deg); }
+            100% { transform: translate(0,0) rotate(0); }
+        }
+
+        /* Мрачная подпись внизу, чтобы закрепить "эффект" */
+        .footer-threat {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #5a2a36;
+            background: rgba(0,0,0,0.6);
+            width: fit-content;
+            margin: 0 auto;
+            padding: 4px 12px;
+            border-radius: 60px;
+            backdrop-filter: blur(3px);
+            font-family: monospace;
+            letter-spacing: 1px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Если нужно блокировать любые попытки взаимодействия — можно, но необязательно */
+        body {
+            cursor: default;
+        }
+    </style>
 </head>
 <body>
-<div id="app">
-    <div id="loginScreen" class="panel">
-        <h1>REFLEX ARENA</h1>
-        <p class="login-subtitle">Тренировка скорости реакции</p>
-        <div class="login-form">
-            <input type="text" id="usernameInput" placeholder="ВВЕДИТЕ ИМЯ" maxlength="15">
-            <button id="loginBtn">ВОЙТИ</button>
+    <div class="message-container">
+        <div class="main-message">
+            ЕЩЁ РАЗ ПИДРИЛА ИЗ АККАУНТА НЕ ВЫЙДЕШЬ,<br> 
+            33 ХУЯ В ЖОПУ ТЕБЕ ЗАСУНУ
         </div>
     </div>
-
-    <div id="menuScreen" class="panel hidden">
-    <h2 id="playerNameDisplay"></h2>
-    <div class="menu-buttons-top">
-        <button id="startGameBtn">ЗАПУСТИТЬ ИГРУ</button>
-        <button id="showLeadersBtn">ТАБЛИЦА ЛИДЕРОВ</button>
+    <div class="footer-threat">
+        ⚡ ЗАПОМНИ НАВСЕГДА ⚡
     </div>
-    <div class="menu-buttons-bottom">
-        <button id="logoutBtn">ВЫХОД</button>
-    </div>
-</div>
-
-    <div id="gameScreen" class="panel hidden">
-        <div class="stats">
-            <span>HP: <span id="hpValue" class="hp-bar">100</span></span>
-            <span>SCORE: <span id="scoreValue" class="score-bar">0</span></span>
-            <span>TIME: <span id="reactionValue">0</span> ms</span>
-        </div>
-        <canvas id="gameCanvas" width="800" height="450"></canvas>
-        <button id="endGameBtn">ЗАВЕРШИТЬ</button>
-    </div>
-
-    <div id="resultScreen" class="panel hidden">
-        <h2>РЕЗУЛЬТАТЫ</h2>
-        <p>ОЧКИ: <span id="finalScore">0</span></p>
-        <p>СРЕДНЯЯ РЕАКЦИЯ: <span id="finalReaction">0</span> мс</p>
-        <p>ТОЧНОСТЬ: <span id="finalAccuracy">0</span>%</p>
-        <button id="backToMenuFromResult">МЕНЮ</button>
-        <button id="saveResultBtn">СОХРАНИТЬ РЕЗУЛЬТАТ</button>
-    </div>
-
-    <div id="leaderboardScreen" class="panel hidden">
-        <h2>ТАБЛИЦА ЛИДЕРОВ</h2>
-        <table>
-            <thead>
-                <tr><th>ИМЯ</th><th>ОЧКИ</th><th>РЕАКЦИЯ</th></tr>
-            </thead>
-            <tbody id="leaderboardBody"></tbody>
-        </table>
-        <button id="backToMenuFromLeaders">НАЗАД</button>
-    </div>
-</div>
-
-<script src="script.js"></script>
 </body>
 </html>
